@@ -160,6 +160,54 @@ function closeMobileSidebar() {
   if (backdrop) backdrop.hidden = true;
 }
 
+function applyAdminTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+  const btn = document.getElementById("themeToggleBtn");
+  if (btn) {
+    btn.textContent = isDark ? "☀️ Mode Terang" : "🌙 Mode Gelap";
+  }
+  try {
+    localStorage.setItem("sanna-admin-theme", isDark ? "dark" : "light");
+  } catch {
+    // Ignore storage error
+  }
+}
+
+function initAdminPreferences() {
+  try {
+    const savedTheme = localStorage.getItem("sanna-admin-theme");
+    applyAdminTheme(savedTheme === "dark" ? "dark" : "light");
+
+    const collapsed = localStorage.getItem("sanna-admin-sidebar-collapsed") === "1";
+    if (collapsed) {
+      document.getElementById("dashboardApp")?.classList.add("is-sidebar-collapsed");
+    }
+  } catch {
+    applyAdminTheme("light");
+  }
+}
+
+function toggleSidebar() {
+  if (window.innerWidth <= 860) {
+    const sidebar = document.getElementById("adminSidebar");
+    const backdrop = document.getElementById("sidebarBackdrop");
+    const willOpen = !sidebar?.classList.contains("is-open");
+    sidebar?.classList.toggle("is-open", willOpen);
+    if (backdrop) backdrop.hidden = !willOpen;
+    return;
+  }
+
+  const shell = document.getElementById("dashboardApp");
+  if (!shell) return;
+  const collapsed = shell.classList.toggle("is-sidebar-collapsed");
+  try {
+    localStorage.setItem("sanna-admin-sidebar-collapsed", collapsed ? "1" : "0");
+  } catch {
+    // Ignore storage error
+  }
+}
+
 /* ================= DATA LOADING ================= */
 async function loadAllData() {
   const sb = adminState.sb;
@@ -835,12 +883,13 @@ function bindUIEvents() {
     btn.addEventListener("click", () => switchSection(btn.getAttribute("data-goto-section")));
   });
 
-  // Mobile sidebar
-  document.getElementById("mobileSidebarBtn")?.addEventListener("click", () => {
-    document.getElementById("adminSidebar").classList.add("is-open");
-    document.getElementById("sidebarBackdrop").hidden = false;
-  });
+  // Sidebar toggle (desktop collapse & mobile drawer) + Theme toggle
+  document.getElementById("sidebarToggleBtn")?.addEventListener("click", toggleSidebar);
   document.getElementById("sidebarBackdrop")?.addEventListener("click", closeMobileSidebar);
+  document.getElementById("themeToggleBtn")?.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    applyAdminTheme(current === "dark" ? "light" : "dark");
+  });
 
   // Close modals
   document.querySelectorAll("[data-close-modal]").forEach((btn) => {
@@ -929,6 +978,7 @@ function bindUIEvents() {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
+  initAdminPreferences();
   bindUIEvents();
 
   if (!window.isSannaSupabaseConfigured || !window.isSannaSupabaseConfigured()) {

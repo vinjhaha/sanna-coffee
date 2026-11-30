@@ -80,7 +80,7 @@
       <!-- SIDEBAR -->
       <aside id="adminSidebar" class="sidebar">
         <div class="sidebar-head">
-          <a href="index.html" class="sidebar-brand" target="_blank" rel="noopener">
+          <div class="sidebar-brand">
             <svg class="brand-mark-sm" viewBox="0 0 64 64" fill="none" aria-hidden="true">
               <rect x="3" y="3" width="58" height="58" rx="16" fill="#1657D0" />
               <path
@@ -92,7 +92,7 @@
               <strong>sanna<span class="dot">.</span></strong>
               <span>Admin Panel</span>
             </div>
-          </a>
+          </div>
         </div>
 
         <nav class="sidebar-nav" aria-label="Menu Admin">
@@ -142,9 +142,10 @@
           <div class="topbar-left">
             <button
               type="button"
-              id="mobileSidebarBtn"
-              class="icon-btn mobile-only"
-              aria-label="Buka menu"
+              id="sidebarToggleBtn"
+              class="icon-btn"
+              aria-label="Buka atau tutup sidebar"
+              title="Buka / Tutup Sidebar"
             >
               ☰
             </button>
@@ -156,6 +157,14 @@
             </div>
           </div>
           <div class="topbar-actions">
+            <button
+              type="button"
+              id="themeToggleBtn"
+              class="btn btn-outline btn-sm"
+              aria-label="Ganti tema gelap atau terang"
+            >
+              🌙 Mode Gelap
+            </button>
             <button type="button" id="refreshAllBtn" class="btn btn-outline btn-sm">
               ↻ Muat Ulang
             </button>
