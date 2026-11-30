@@ -366,6 +366,32 @@
               <div class="addon-list" id="weddingAddonsList"></div>
             </div>
 
+            <!-- Customer Name & Phone -->
+            <div class="input-row">
+              <div class="input-group">
+                <label for="weddingCustomerName" class="input-label" data-i18n="wedding.nameLabel">
+                  Nama Pemesan / Pengantin
+                </label>
+                <input
+                  type="text"
+                  id="weddingCustomerName"
+                  class="text-input"
+                  placeholder="Contoh: Raka & Nadya"
+                />
+              </div>
+              <div class="input-group">
+                <label for="weddingCustomerPhone" class="input-label" data-i18n="wedding.phoneLabel">
+                  Nomor WhatsApp
+                </label>
+                <input
+                  type="tel"
+                  id="weddingCustomerPhone"
+                  class="text-input"
+                  placeholder="Contoh: 081234567890"
+                />
+              </div>
+            </div>
+
             <!-- Date & Venue -->
             <div class="input-row">
               <div class="input-group">
@@ -674,6 +700,8 @@
       </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
     <script src="script.js" defer></script>
   </body>
 </html>

@@ -80,6 +80,8 @@ const TRANSLATIONS = {
   "wedding.cupLabel": { id: "Estimasi Jumlah Cup", en: "Estimated Cup Count" },
   "wedding.menuMixLabel": { id: "Pilih Menu untuk Tamu (Min. 2)", en: "Select Guest Drinks (Min. 2)" },
   "wedding.addonsLabel": { id: "Tambahan Opsional", en: "Optional Add-Ons" },
+  "wedding.nameLabel": { id: "Nama Pemesan / Pengantin", en: "Your Name / Couple Name" },
+  "wedding.phoneLabel": { id: "Nomor WhatsApp", en: "WhatsApp Number" },
   "wedding.dateLabel": { id: "Rencana Tanggal Acara", en: "Planned Event Date" },
   "wedding.venueLabel": { id: "Lokasi / Area Acara", en: "Venue / Event Area" },
   "wedding.estimateRangeLabel": {
@@ -166,7 +168,7 @@ const MENU_CATEGORIES = [
   { id: "food", label: { id: "Pastry & Bites", en: "Pastry & Bites" } },
 ];
 
-const MENU_ITEMS = [
+let MENU_ITEMS = [
   {
     id: "lions-tamer",
     name: "Lion's Tamer",
@@ -391,7 +393,7 @@ const WEDDING_INCLUDES = [
 ];
 
 /* ================= DATA KOMUNITAS ================= */
-const COMMUNITY_EVENTS = [
+let COMMUNITY_EVENTS = [
   {
     id: "sanna-run",
     series: "VOL. 01",
@@ -433,7 +435,7 @@ const COMMUNITY_EVENTS = [
 ];
 
 /* ================= DATA 2 CABANG ================= */
-const OUTLETS = [
+let OUTLETS = [
   {
     id: "pbg",
     code: "PBG",
@@ -505,6 +507,8 @@ const state = {
   activeMenuCategory: "all",
   activeOutletId: "pbg",
   wedding: {
+    customerName: "",
+    customerPhone: "",
     cups: 200,
     drinks: ["kopsu", "lions-tamer", "matcha-latte"],
     addons: ["custom-sleeve"],
@@ -692,13 +696,23 @@ function renderMenuGrid() {
 
   gridEl.innerHTML = filtered
     .map((item) => {
-      const badgeClass = item.featured
-        ? "badge-featured"
-        : item.category === "matcha"
-          ? "badge-matcha"
+      const isSoldOut = item.available === false;
+      const badgeClass = isSoldOut
+        ? "badge-soldout"
+        : item.featured
+          ? "badge-featured"
+          : item.category === "matcha"
+            ? "badge-matcha"
+            : "";
+      const badgeText = isSoldOut
+        ? state.lang === "id"
+          ? "Stok Habis"
+          : "Sold Out"
+        : item.badge && (item.badge.id || item.badge.en)
+          ? t(item.badge)
           : "";
       return `
-        <article class="menu-card ${item.featured ? "is-featured" : ""}">
+        <article class="menu-card ${item.featured ? "is-featured" : ""} ${isSoldOut ? "is-sold-out" : ""}">
           <div class="menu-card-media">
             ${createSmartMediaHTML({
               src: item.image,
@@ -707,7 +721,7 @@ function renderMenuGrid() {
               label: item.name,
               sub: item.price,
             })}
-            ${item.badge ? `<span class="menu-badge ${badgeClass}">${t(item.badge)}</span>` : ""}
+            ${badgeText ? `<span class="menu-badge ${badgeClass}">${badgeText}</span>` : ""}
           </div>
           <div class="menu-card-body">
             <div class="menu-card-top">
@@ -767,6 +781,8 @@ function updateWeddingEstimateAndLink() {
 
   const dateText = state.wedding.date || (state.lang === "id" ? "Belum ditentukan" : "TBD");
   const venueText = state.wedding.venue.trim() || (state.lang === "id" ? "Area Purbalingga" : "Purbalingga Area");
+  const nameText = state.wedding.customerName.trim();
+  const phoneText = state.wedding.customerPhone.trim();
 
   const message =
     state.lang === "id"
@@ -774,6 +790,8 @@ function updateWeddingEstimateAndLink() {
           "Halo tim Sanna Wedding Package! ☕💍",
           "Saya tertarik memesan Sanna Coffee Bar untuk acara kami:",
           "",
+          ...(nameText ? [`• Nama: ${nameText}`] : []),
+          ...(phoneText ? [`• WhatsApp: ${phoneText}`] : []),
           `• Estimasi Jumlah: ${state.wedding.cups} Cups`,
           `• Pilihan Menu: ${selectedDrinkNames}`,
           `• Tambahan: ${selectedAddonNames || "Tidak ada"}`,
@@ -787,6 +805,8 @@ function updateWeddingEstimateAndLink() {
           "Hi Sanna Wedding Package team! ☕💍",
           "We are interested in booking Sanna Coffee Bar for our upcoming event:",
           "",
+          ...(nameText ? [`• Name: ${nameText}`] : []),
+          ...(phoneText ? [`• WhatsApp: ${phoneText}`] : []),
           `• Estimated Quantity: ${state.wedding.cups} Cups`,
           `• Drink Selection: ${selectedDrinkNames}`,
           `• Optional Add-Ons: ${selectedAddonNames || "None"}`,
@@ -913,8 +933,11 @@ function renderWeddingSection() {
 
 function bindWeddingInputsOnce() {
   const slider = document.getElementById("cupsSlider");
+  const nameInput = document.getElementById("weddingCustomerName");
+  const phoneInput = document.getElementById("weddingCustomerPhone");
   const dateInput = document.getElementById("weddingDate");
   const venueInput = document.getElementById("weddingVenue");
+  const waBtn = document.getElementById("weddingWhatsappBtn");
 
   if (slider) {
     slider.addEventListener("input", (e) => {
@@ -922,6 +945,20 @@ function bindWeddingInputsOnce() {
       document.querySelectorAll("[data-preset-cups]").forEach((btn) => {
         btn.classList.toggle("is-active", Number(btn.getAttribute("data-preset-cups")) === state.wedding.cups);
       });
+      updateWeddingEstimateAndLink();
+    });
+  }
+
+  if (nameInput) {
+    nameInput.addEventListener("input", (e) => {
+      state.wedding.customerName = e.target.value;
+      updateWeddingEstimateAndLink();
+    });
+  }
+
+  if (phoneInput) {
+    phoneInput.addEventListener("input", (e) => {
+      state.wedding.customerPhone = e.target.value;
       updateWeddingEstimateAndLink();
     });
   }
@@ -938,6 +975,46 @@ function bindWeddingInputsOnce() {
       state.wedding.venue = e.target.value;
       updateWeddingEstimateAndLink();
     });
+  }
+
+  if (waBtn) {
+    waBtn.addEventListener("click", () => {
+      saveWeddingInquiryToDb();
+    });
+  }
+}
+
+async function saveWeddingInquiryToDb() {
+  const sb = typeof window.getSannaSupabase === "function" ? window.getSannaSupabase() : null;
+  if (!sb) return;
+
+  const selectedDrinkNames = state.wedding.drinks
+    .map((id) => WEDDING_DRINKS.find((d) => d.id === id)?.name)
+    .filter(Boolean);
+
+  const selectedAddonNames = state.wedding.addons
+    .map((id) => {
+      const a = WEDDING_ADDONS.find((item) => item.id === id);
+      return a ? a.label.id : null;
+    })
+    .filter(Boolean);
+
+  try {
+    await sb.from("wedding_inquiries").insert([
+      {
+        customer_name: state.wedding.customerName.trim() || "Tamu Website",
+        customer_phone: state.wedding.customerPhone.trim(),
+        cups: state.wedding.cups,
+        drinks: selectedDrinkNames,
+        addons: selectedAddonNames,
+        event_date: state.wedding.date || "",
+        venue: state.wedding.venue.trim() || "Area Purbalingga",
+        estimated_total: computeWeddingTotal(),
+        status: "new",
+      },
+    ]);
+  } catch (err) {
+    console.warn("Gagal menyimpan inquiry wedding ke Supabase:", err);
   }
 }
 
@@ -1235,6 +1312,101 @@ function initScrollReveal() {
   els.forEach((el) => observer.observe(el));
 }
 
+/* ================= SUPABASE LIVE DATA HYDRATION ================= */
+async function loadDatabaseContent() {
+  const sb = typeof window.getSannaSupabase === "function" ? window.getSannaSupabase() : null;
+  if (!sb) return;
+
+  try {
+    const [settingsRes, menuRes, communityRes, outletsRes] = await Promise.all([
+      sb.from("site_settings").select("*").eq("id", 1).maybeSingle(),
+      sb.from("menu_items").select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: true }),
+      sb.from("community_events").select("*").eq("is_active", true).order("sort_order", { ascending: true }),
+      sb.from("outlets").select("*").order("sort_order", { ascending: true }),
+    ]);
+
+    if (settingsRes.data) {
+      const s = settingsRes.data;
+      if (s.brand_name) CONFIG.brandName = s.brand_name;
+      if (s.instagram_handle) CONFIG.instagramHandle = s.instagram_handle;
+      if (s.instagram_url) CONFIG.instagramUrl = s.instagram_url;
+      if (s.threads_url) CONFIG.threadsUrl = s.threads_url;
+      if (s.whatsapp_number) CONFIG.whatsappNumber = s.whatsapp_number;
+      if (s.wedding_whatsapp_number) CONFIG.weddingWhatsappNumber = s.wedding_whatsapp_number;
+      if (typeof s.open_hour_wib === "number") CONFIG.openHourWib = s.open_hour_wib;
+      if (typeof s.close_hour_wib === "number") CONFIG.closeHourWib = s.close_hour_wib;
+    }
+
+    if (Array.isArray(menuRes.data) && menuRes.data.length > 0) {
+      MENU_ITEMS = menuRes.data.map((row) => ({
+        id: row.slug || row.id,
+        name: row.name,
+        category: row.category,
+        price: formatRupiah(Number(row.price) || 0),
+        badge:
+          row.badge_id || row.badge_en
+            ? { id: row.badge_id || row.badge_en, en: row.badge_en || row.badge_id }
+            : null,
+        featured: Boolean(row.featured),
+        available: row.available !== false,
+        image: row.image_url || "",
+        theme: row.theme || "coffee",
+        notes: { id: row.notes_id || "", en: row.notes_en || row.notes_id || "" },
+        desc: { id: row.desc_id || "", en: row.desc_en || row.desc_id || "" },
+      }));
+    }
+
+    if (Array.isArray(communityRes.data) && communityRes.data.length > 0) {
+      COMMUNITY_EVENTS = communityRes.data.map((row) => {
+        const hiId = Array.isArray(row.highlights_id) ? row.highlights_id : [];
+        const hiEn = Array.isArray(row.highlights_en) ? row.highlights_en : [];
+        const highlights = hiId.map((item, idx) => ({
+          id: item,
+          en: hiEn[idx] || item,
+        }));
+        return {
+          id: row.slug || row.id,
+          series: row.series || "VOL. 01",
+          title: row.title,
+          category: { id: row.category_id || "Komunitas", en: row.category_en || row.category_id || "Community" },
+          metric: row.metric || "",
+          htm: row.htm || "Open Community",
+          image: row.image_url || "",
+          theme: row.theme || "run",
+          desc: { id: row.desc_id || "", en: row.desc_en || row.desc_id || "" },
+          highlights,
+        };
+      });
+    }
+
+    if (Array.isArray(outletsRes.data) && outletsRes.data.length > 0) {
+      OUTLETS = outletsRes.data.map((row) => {
+        const facId = Array.isArray(row.facilities_id) ? row.facilities_id : [];
+        const facEn = Array.isArray(row.facilities_en) ? row.facilities_en : [];
+        return {
+          id: row.id,
+          code: row.code,
+          name: { id: row.name_id, en: row.name_en || row.name_id },
+          shortName: { id: row.short_name_id, en: row.short_name_en || row.short_name_id },
+          tagline: { id: row.tagline_id || "", en: row.tagline_en || row.tagline_id || "" },
+          address: row.address,
+          landmark: { id: row.landmark_id || "", en: row.landmark_en || row.landmark_id || "" },
+          hours: row.hours || "08.00 – 00.00 WIB",
+          mapsUrl: row.maps_url || "#",
+          embedQuery: row.embed_query || encodeURIComponent(row.address),
+          image: row.image_url || "",
+          facilities: facId.map((f, idx) => ({ id: f, en: facEn[idx] || f })),
+        };
+      });
+    }
+
+    renderInstagramGrid();
+    applyTranslations();
+  } catch (err) {
+    console.warn("Menggunakan data lokal karena Supabase belum terhubung:", err);
+  }
+}
+
 /* ================= BOOTSTRAP ================= */
 document.addEventListener("DOMContentLoaded", () => {
   const yearEl = document.getElementById("copyrightYear");
@@ -1248,6 +1420,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initMobileDrawer();
   applyTranslations();
   initScrollReveal();
+  loadDatabaseContent();
 
   window.setInterval(updateOpenStatus, 60000);
 });

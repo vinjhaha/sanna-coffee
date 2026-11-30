@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard — Sanna Coffee Purbalingga</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <!-- ================= LOGIN SCREEN ================= -->
+    <div id="loginScreen" class="login-screen">
+      <div class="login-card">
+        <div class="login-brand">
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="58" height="58" rx="16" fill="#1657D0" />
+            <path
+              d="M44.5 18.5C40.2 15.2 31.8 14.4 24.4 17.6C18.5 20.1 16.4 25.1 19.8 29.2C22.4 32.3 27.6 32.7 33.1 33.4C37.6 34.0 39.2 35.6 37.9 38.2C36.4 41.3 30.8 43.0 23.6 41.4L19.0 46.8C27.2 50.4 38.6 49.4 44.3 43.2C48.8 38.3 48.2 31.4 42.1 28.4C38.4 26.6 32.4 26.2 28.5 25.3C25.5 24.6 25.4 22.8 27.9 21.6C31.5 19.9 36.7 20.5 40.2 22.8L44.5 18.5Z"
+              fill="#FFFFFF"
+            />
+          </svg>
+          <div>
+            <h1>sanna<span class="dot">.</span> Admin</h1>
+            <p>Panel Manajemen Website Sanna Coffee</p>
+          </div>
+        </div>
+
+        <div id="setupNotice" class="setup-notice" hidden>
+          <strong>Supabase belum dikonfigurasi</strong>
+          <p>
+            Isi <code>url</code> dan <code>anonKey</code> di file
+            <code>supabase-config.js</code> lalu jalankan <code>supabase/schema.sql</code> di
+            Supabase SQL Editor. Lihat panduan lengkap di <code>SUPABASE_SETUP.md</code>.
+          </p>
+        </div>
+
+        <form id="loginForm" class="login-form">
+          <div class="field">
+            <label for="loginEmail">Email Admin</label>
+            <input
+              type="email"
+              id="loginEmail"
+              required
+              autocomplete="email"
+              placeholder="admin@sannacoffee.id"
+            />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              required
+              autocomplete="current-password"
+              placeholder="••••••••"
+            />
+          </div>
+          <p id="loginError" class="form-error" hidden></p>
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block">
+            Masuk ke Dasbor
+          </button>
+        </form>
+
+        <div class="login-footer">
+          <a href="index.html">← Kembali ke Website Sanna Coffee</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= DASHBOARD SHELL ================= -->
+    <div id="dashboardApp" class="admin-shell" hidden>
+      <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+      <!-- SIDEBAR -->
+      <aside id="adminSidebar" class="sidebar">
+        <div class="sidebar-head">
+          <a href="index.html" class="sidebar-brand" target="_blank" rel="noopener">
+            <svg class="brand-mark-sm" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="58" height="58" rx="16" fill="#1657D0" />
+              <path
+                d="M44.5 18.5C40.2 15.2 31.8 14.4 24.4 17.6C18.5 20.1 16.4 25.1 19.8 29.2C22.4 32.3 27.6 32.7 33.1 33.4C37.6 34.0 39.2 35.6 37.9 38.2C36.4 41.3 30.8 43.0 23.6 41.4L19.0 46.8C27.2 50.4 38.6 49.4 44.3 43.2C48.8 38.3 48.2 31.4 42.1 28.4C38.4 26.6 32.4 26.2 28.5 25.3C25.5 24.6 25.4 22.8 27.9 21.6C31.5 19.9 36.7 20.5 40.2 22.8L44.5 18.5Z"
+                fill="#FFFFFF"
+              />
+            </svg>
+            <div>
+              <strong>sanna<span class="dot">.</span></strong>
+              <span>Admin Panel</span>
+            </div>
+          </a>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Menu Admin">
+          <button type="button" class="nav-item is-active" data-section="overview">
+            <span class="nav-icon">📊</span>
+            <span>Ringkasan</span>
+          </button>
+          <button type="button" class="nav-item" data-section="menu">
+            <span class="nav-icon">☕</span>
+            <span>Manajemen Menu</span>
+          </button>
+          <button type="button" class="nav-item" data-section="wedding">
+            <span class="nav-icon">💍</span>
+            <span>Booking Wedding</span>
+            <span id="weddingNavBadge" class="nav-badge" hidden>0</span>
+          </button>
+          <button type="button" class="nav-item" data-section="community">
+            <span class="nav-icon">🏃</span>
+            <span>Event Komunitas</span>
+          </button>
+          <button type="button" class="nav-item" data-section="settings">
+            <span class="nav-icon">🏪</span>
+            <span>Outlet &amp; Pengaturan</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="admin-user-box">
+            <span class="admin-avatar">A</span>
+            <div class="admin-user-meta">
+              <strong id="adminEmailLabel">Admin</strong>
+              <span>Supabase Auth</span>
+            </div>
+          </div>
+          <a href="index.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm btn-block">
+            Lihat Website ↗
+          </a>
+          <button type="button" id="logoutBtn" class="btn btn-ghost-danger btn-sm btn-block">
+            Keluar
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              id="mobileSidebarBtn"
+              class="icon-btn mobile-only"
+              aria-label="Buka menu"
+            >
+              ☰
+            </button>
+            <div>
+              <h2 id="pageTitle" class="page-title">Ringkasan</h2>
+              <p id="pageSubtitle" class="page-subtitle">
+                Pantau menu, booking wedding bar, dan aktivitas Sanna Coffee.
+              </p>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button type="button" id="refreshAllBtn" class="btn btn-outline btn-sm">
+              ↻ Muat Ulang
+            </button>
+          </div>
+        </header>
+
+        <main class="content-wrap">
+          <!-- ========== SECTION: OVERVIEW ========== -->
+          <section id="sec-overview" class="admin-section">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-label">Menu Tersedia</span>
+                <strong id="kpiMenuCount" class="kpi-value">0</strong>
+                <span id="kpiMenuSub" class="kpi-sub">dari 0 total menu</span>
+              </div>
+              <div class="kpi-card kpi-highlight">
+                <span class="kpi-label">Inquiry Wedding Baru</span>
+                <strong id="kpiWeddingNew" class="kpi-value">0</strong>
+                <span id="kpiWeddingSub" class="kpi-sub">dari 0 total inquiry</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Event Komunitas Aktif</span>
+                <strong id="kpiCommunityCount" class="kpi-value">0</strong>
+                <span class="kpi-sub">Sanna Run &amp; Sanna Ride</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Cabang / Outlet</span>
+                <strong id="kpiOutletCount" class="kpi-value">0</strong>
+                <span class="kpi-sub">Purbalingga &amp; Bobotsari</span>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Inquiry Wedding Bar Terbaru</h3>
+                  <p>Permintaan simulasi yang dikirim pengunjung dari website.</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-goto-section="wedding">
+                  Lihat Semua →
+                </button>
+              </div>
+              <div id="overviewWeddingList" class="table-wrap"></div>
+            </div>
+          </section>
+
+          <!-- ========== SECTION: MENU ========== -->
+          <section id="sec-menu" class="admin-section" hidden>
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <input
+                  type="search"
+                  id="menuSearchInput"
+                  class="search-input"
+                  placeholder="Cari nama menu..."
+                />
+                <select id="menuCategoryFilter" class="select-input">
+                  <option value="all">Semua Kategori</option>
+                  <option value="signature">Signature Coffee</option>
+                  <option value="matcha">Matcha Series</option>
+                  <option value="manual">Manual Brew &amp; Non-Coffee</option>
+                  <option value="food">Pastry &amp; Bites</option>
+                </select>
+              </div>
+              <button type="button" id="addMenuBtn" class="btn btn-primary">
+                + Tambah Menu
+              </button>
+            </div>
+
+            <div class="panel">
+              <div id="menuTableWrap" class="table-wrap"></div>
+            </div>
+          </section>
+
+          <!-- ========== SECTION: WEDDING ========== -->
+          <section id="sec-wedding" class="admin-section" hidden>
+            <div class="toolbar">
+              <div class="filter-pills" id="weddingStatusFilters">
+                <button type="button" class="pill-filter is-active" data-status="all">Semua</button>
+                <button type="button" class="pill-filter" data-status="new">Baru</button>
+                <button type="button" class="pill-filter" data-status="contacted">Follow-up</button>
+                <button type="button" class="pill-filter" data-status="confirmed">Deal</button>
+                <button type="button" class="pill-filter" data-status="completed">Selesai</button>
+                <button type="button" class="pill-filter" data-status="cancelled">Batal</button>
+              </div>
+            </div>
+
+            <div id="weddingCardsWrap" class="inquiry-grid"></div>
+          </section>
+
+          <!-- ========== SECTION: COMMUNITY ========== -->
+          <section id="sec-community" class="admin-section" hidden>
+            <div class="toolbar">
+              <div>
+                <p class="muted-text">
+                  Kelola kartu event komunitas (Sanna Run, Sanna Ride, dll) yang tampil di website.
+                </p>
+              </div>
+              <button type="button" id="addCommunityBtn" class="btn btn-primary">
+                + Tambah Event
+              </button>
+            </div>
+
+            <div id="communityListWrap" class="card-list-grid"></div>
+          </section>
+
+          <!-- ========== SECTION: SETTINGS & OUTLETS ========== -->
+          <section id="sec-settings" class="admin-section" hidden>
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Pengaturan Website &amp; WhatsApp</h3>
+                  <p>Perubahan langsung memperbarui tombol WhatsApp &amp; status jam buka di website.</p>
+                </div>
+              </div>
+              <form id="settingsForm" class="form-grid">
+                <div class="field">
+                  <label for="setBrandName">Nama Brand</label>
+                  <input type="text" id="setBrandName" required />
+                </div>
+                <div class="field">
+                  <label for="setIgHandle">Handle Instagram</label>
+                  <input type="text" id="setIgHandle" placeholder="@sanna_coffee" />
+                </div>
+                <div class="field">
+                  <label for="setWaNumber">Nomor WhatsApp Utama (format 628xxx)</label>
+                  <input type="text" id="setWaNumber" required placeholder="6281234567890" />
+                </div>
+                <div class="field">
+                  <label for="setWeddingWaNumber">Nomor WhatsApp Wedding Bar (format 628xxx)</label>
+                  <input type="text" id="setWeddingWaNumber" required placeholder="6281234567890" />
+                </div>
+                <div class="field">
+                  <label for="setOpenHour">Jam Buka (WIB, 0–23)</label>
+                  <input type="number" id="setOpenHour" min="0" max="23" required />
+                </div>
+                <div class="field">
+                  <label for="setCloseHour">Jam Tutup (WIB, 1–24)</label>
+                  <input type="number" id="setCloseHour" min="1" max="24" required />
+                </div>
+                <div class="field">
+                  <label for="setIgUrl">URL Instagram</label>
+                  <input type="url" id="setIgUrl" />
+                </div>
+                <div class="field">
+                  <label for="setThreadsUrl">URL Threads</label>
+                  <input type="url" id="setThreadsUrl" />
+                </div>
+                <div class="form-actions full-span">
+                  <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Daftar Cabang / Outlet</h3>
+                  <p>Perbarui alamat, jam buka, dan link Google Maps tiap cabang.</p>
+                </div>
+              </div>
+              <div id="outletsListWrap" class="card-list-grid"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ================= MODAL: MENU FORM ================= -->
+    <div id="menuModal" class="modal-overlay" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="menuModalTitle">Tambah Menu</h3>
+          <button type="button" class="icon-btn" data-close-modal="menuModal">✕</button>
+        </div>
+        <form id="menuForm" class="modal-body form-grid">
+          <input type="hidden" id="menuId" />
+
+          <div class="field">
+            <label for="menuName">Nama Menu *</label>
+            <input type="text" id="menuName" required placeholder="Contoh: Lion's Tamer" />
+          </div>
+          <div class="field">
+            <label for="menuCategory">Kategori *</label>
+            <select id="menuCategory" required>
+              <option value="signature">Signature Coffee</option>
+              <option value="matcha">Matcha Series</option>
+              <option value="manual">Manual Brew &amp; Non-Coffee</option>
+              <option value="food">Pastry &amp; Bites</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="menuPrice">Harga (Rp) *</label>
+            <input type="number" id="menuPrice" required min="0" step="500" placeholder="24000" />
+          </div>
+          <div class="field">
+            <label for="menuTheme">Tema Fallback Warna</label>
+            <select id="menuTheme">
+              <option value="coffee">Coffee</option>
+              <option value="biscoff">Biscoff / Signature</option>
+              <option value="matcha">Matcha</option>
+              <option value="brew">Manual Brew</option>
+              <option value="pastry">Pastry / Food</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="menuBadgeId">Badge (ID) — opsional</label>
+            <input type="text" id="menuBadgeId" placeholder="Contoh: Best Seller" />
+          </div>
+          <div class="field">
+            <label for="menuBadgeEn">Badge (EN) — opsional</label>
+            <input type="text" id="menuBadgeEn" placeholder="Contoh: Best Seller" />
+          </div>
+
+          <div class="field full-span">
+            <label for="menuNotesId">Tasting Notes (ID)</label>
+            <input type="text" id="menuNotesId" placeholder="Creamy • Caramel Crunch • Bold Espresso" />
+          </div>
+          <div class="field full-span">
+            <label for="menuNotesEn">Tasting Notes (EN)</label>
+            <input type="text" id="menuNotesEn" placeholder="Creamy • Caramel Crunch • Bold Espresso" />
+          </div>
+
+          <div class="field full-span">
+            <label for="menuDescId">Deskripsi (ID)</label>
+            <textarea id="menuDescId" rows="2" placeholder="Deskripsi singkat menu..."></textarea>
+          </div>
+          <div class="field full-span">
+            <label for="menuDescEn">Deskripsi (EN)</label>
+            <textarea id="menuDescEn" rows="2" placeholder="Short English description..."></textarea>
+          </div>
+
+          <div class="field full-span">
+            <label for="menuImageUrl">URL / Path Foto Menu</label>
+            <input type="text" id="menuImageUrl" placeholder="images/menu-baru.jpg atau upload di bawah" />
+            <div class="upload-row">
+              <input type="file" id="menuImageFile" accept="image/*" />
+              <button type="button" id="uploadMenuImageBtn" class="btn btn-outline btn-sm">
+                Upload ke Supabase Storage
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="menuSortOrder">Urutan Tampil</label>
+            <input type="number" id="menuSortOrder" value="10" min="0" />
+          </div>
+          <div class="field checkboxes-field">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="menuAvailable" checked />
+              <span>Tersedia (Stok Ada)</span>
+            </label>
+            <label class="checkbox-inline">
+              <input type="checkbox" id="menuFeatured" />
+              <span>Tandai sebagai Featured / Ikonik</span>
+            </label>
+          </div>
+
+          <div class="modal-footer full-span">
+            <button type="button" class="btn btn-outline" data-close-modal="menuModal">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan Menu</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= MODAL: COMMUNITY FORM ================= -->
+    <div id="communityModal" class="modal-overlay" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="communityModalTitle">Tambah Event Komunitas</h3>
+          <button type="button" class="icon-btn" data-close-modal="communityModal">✕</button>
+        </div>
+        <form id="communityForm" class="modal-body form-grid">
+          <input type="hidden" id="commId" />
+
+          <div class="field">
+            <label for="commTitle">Judul Event *</label>
+            <input type="text" id="commTitle" required placeholder="SANNA RUN: Pengen Lari" />
+          </div>
+          <div class="field">
+            <label for="commSeries">Series / Edisi</label>
+            <input type="text" id="commSeries" placeholder="VOL. 02" />
+          </div>
+          <div class="field">
+            <label for="commCategoryId">Kategori (ID)</label>
+            <input type="text" id="commCategoryId" placeholder="Komunitas Lari 5K" />
+          </div>
+          <div class="field">
+            <label for="commCategoryEn">Kategori (EN)</label>
+            <input type="text" id="commCategoryEn" placeholder="5K Running Community" />
+          </div>
+          <div class="field">
+            <label for="commMetric">Label Jarak / Aktivitas</label>
+            <input type="text" id="commMetric" placeholder="5K Fun Run" />
+          </div>
+          <div class="field">
+            <label for="commHtm">HTM / Biaya</label>
+            <input type="text" id="commHtm" placeholder="Open Community / HTM 25K" />
+          </div>
+          <div class="field">
+            <label for="commTheme">Tema Warna</label>
+            <select id="commTheme">
+              <option value="run">Run</option>
+              <option value="ride">Ride</option>
+              <option value="space">Community / Space</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="commSortOrder">Urutan</label>
+            <input type="number" id="commSortOrder" value="1" min="0" />
+          </div>
+          <div class="field full-span">
+            <label for="commDescId">Deskripsi (ID)</label>
+            <textarea id="commDescId" rows="2"></textarea>
+          </div>
+          <div class="field full-span">
+            <label for="commDescEn">Deskripsi (EN)</label>
+            <textarea id="commDescEn" rows="2"></textarea>
+          </div>
+          <div class="field full-span">
+            <label for="commHighlightsId">Poin Highlight (ID) — pisahkan per baris</label>
+            <textarea id="commHighlightsId" rows="3" placeholder="Pace santai&#10;Kopi dingin di finish"></textarea>
+          </div>
+          <div class="field full-span">
+            <label for="commImageUrl">URL / Path Foto Event</label>
+            <input type="text" id="commImageUrl" placeholder="images/community-sanna-run.jpg" />
+            <div class="upload-row">
+              <input type="file" id="commImageFile" accept="image/*" />
+              <button type="button" id="uploadCommImageBtn" class="btn btn-outline btn-sm">
+                Upload ke Supabase Storage
+              </button>
+            </div>
+          </div>
+          <div class="field full-span">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="commActive" checked />
+              <span>Tampilkan di Website</span>
+            </label>
+          </div>
+
+          <div class="modal-footer full-span">
+            <button type="button" class="btn btn-outline" data-close-modal="communityModal">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan Event</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= MODAL: OUTLET FORM ================= -->
+    <div id="outletModal" class="modal-overlay" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="outletModalTitle">Edit Outlet</h3>
+          <button type="button" class="icon-btn" data-close-modal="outletModal">✕</button>
+        </div>
+        <form id="outletForm" class="modal-body form-grid">
+          <input type="hidden" id="outletId" />
+          <div class="field">
+            <label for="outletNameId">Nama Outlet (ID) *</label>
+            <input type="text" id="outletNameId" required />
+          </div>
+          <div class="field">
+            <label for="outletHours">Jam Operasional *</label>
+            <input type="text" id="outletHours" required placeholder="08.00 – 00.00 WIB" />
+          </div>
+          <div class="field full-span">
+            <label for="outletAddress">Alamat Lengkap *</label>
+            <textarea id="outletAddress" rows="2" required></textarea>
+          </div>
+          <div class="field full-span">
+            <label for="outletLandmarkId">Patokan / Landmark (ID)</label>
+            <input type="text" id="outletLandmarkId" />
+          </div>
+          <div class="field full-span">
+            <label for="outletMapsUrl">Link Google Maps</label>
+            <input type="url" id="outletMapsUrl" />
+          </div>
+          <div class="modal-footer full-span">
+            <button type="button" class="btn btn-outline" data-close-modal="outletModal">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan Outlet</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="admin.js" defer></script>
+  </body>
+</html>
