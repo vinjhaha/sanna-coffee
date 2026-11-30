@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sanna Coffee Purbalingga — Coffee, Matcha, Community &amp; Wedding Bar</title>
+    <meta
+      name="description"
+      content="Sanna Coffee Purbalingga & Bobotsari. Buka setiap hari 08.00 – 00.00 WIB. Nikmati Lion's Tamer, Matcha Series, ruang WFC & nongkrong modern, Sanna Wedding Package, serta komunitas Sanna Run & Sanna Ride."
+    />
+    <meta property="og:title" content="Sanna Coffee Purbalingga — Coffee, Matcha & Wedding Bar" />
+    <meta
+      property="og:description"
+      content="Kedai kopi modern di Purbalingga & Bobotsari. Buka tiap hari 08.00–00.00 WIB. Tersedia Sanna Wedding Coffee Bar untuk hari bahagiamu."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ================= NAVBAR ================= -->
+    <header class="site-header" id="top">
+      <div class="container nav-inner">
+        <a href="#top" class="brand-logo" aria-label="Sanna Coffee Purbalingga Home">
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="58" height="58" rx="16" fill="#1657D0" />
+            <path
+              d="M44.5 18.5C40.2 15.2 31.8 14.4 24.4 17.6C18.5 20.1 16.4 25.1 19.8 29.2C22.4 32.3 27.6 32.7 33.1 33.4C37.6 34.0 39.2 35.6 37.9 38.2C36.4 41.3 30.8 43.0 23.6 41.4L19.0 46.8C27.2 50.4 38.6 49.4 44.3 43.2C48.8 38.3 48.2 31.4 42.1 28.4C38.4 26.6 32.4 26.2 28.5 25.3C25.5 24.6 25.4 22.8 27.9 21.6C31.5 19.9 36.7 20.5 40.2 22.8L44.5 18.5Z"
+              fill="#FFFFFF"
+            />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">sanna<span class="brand-dot">.</span></span>
+            <span class="brand-sub">Coffee Purbalingga</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#menu" data-i18n="nav.menu">Menu</a>
+          <a href="#wedding" data-i18n="nav.wedding">Wedding Bar</a>
+          <a href="#community" data-i18n="nav.community">Komunitas</a>
+          <a href="#space" data-i18n="nav.space">Ruang</a>
+          <a href="#outlets" data-i18n="nav.outlets">Lokasi</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="status-badge nav-status" data-status-badge>
+            <span class="status-dot"><span></span></span>
+            <span class="status-label">Buka • s/d 00.00 WIB</span>
+          </div>
+
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn is-active" data-lang-set="id">ID</button>
+            <button type="button" class="lang-btn" data-lang-set="en">EN</button>
+          </div>
+
+          <a href="#wedding" class="btn btn-primary btn-sm nav-cta" data-i18n="nav.bookWedding">
+            Pesan Wedding
+          </a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="mobileMenuBtn"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div class="mobile-drawer" id="mobileDrawer" hidden>
+        <div class="container mobile-drawer-inner">
+          <div class="status-badge" data-status-badge>
+            <span class="status-dot"><span></span></span>
+            <span class="status-label">Buka • s/d 00.00 WIB</span>
+          </div>
+          <nav class="mobile-links">
+            <a href="#menu" data-i18n="nav.menu">Menu</a>
+            <a href="#wedding" data-i18n="nav.wedding">Wedding Bar</a>
+            <a href="#community" data-i18n="nav.community">Komunitas</a>
+            <a href="#space" data-i18n="nav.space">Ruang</a>
+            <a href="#outlets" data-i18n="nav.outlets">Lokasi</a>
+          </nav>
+          <a href="#wedding" class="btn btn-primary btn-block" data-i18n="hero.ctaSecondary">
+            Sanna Wedding Package
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= HERO SECTION ================= -->
+      <section class="hero">
+        <div class="hero-backdrop" aria-hidden="true"></div>
+        <div class="hero-slats" aria-hidden="true"></div>
+
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <div class="pill pill-ice">
+              <span class="pill-dot"></span>
+              <span data-i18n="hero.eyebrow">Purbalingga Kota &amp; Bobotsari • Buka 08.00 – 00.00 WIB</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span data-i18n="hero.titleLine1">Kopi, Matcha,</span><br />
+              <span data-i18n="hero.titleLine2">dan Cerita di</span>
+              <span class="text-blue" data-i18n="hero.titleHighlight">Sanna Coffee.</span>
+            </h1>
+
+            <p class="hero-subtitle" data-i18n="hero.subtitle">
+              Ruang singgah modern di Purbalingga &amp; Bobotsari untuk kerja produktif sejak pagi,
+              nongkrong hangat hingga tengah malam, hingga layanan Sanna Wedding Coffee Bar di hari
+              bahagiamu.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#menu" class="btn btn-primary btn-lg">
+                <span data-i18n="hero.ctaPrimary">Jelajahi Menu</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#wedding" class="btn btn-outline btn-lg">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12C19 16.5 12 21 12 21Z" />
+                </svg>
+                <span data-i18n="hero.ctaSecondary">Sanna Wedding Package</span>
+              </a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat-item">
+                <span class="stat-val">2</span>
+                <span class="stat-label" data-i18n="hero.stat1">Cabang Aktif (PBG &amp; BBS)</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-val" data-i18n="hero.stat2Val">16 Jam</span>
+                <span class="stat-label" data-i18n="hero.stat2">08.00 – 00.00 WIB Tiap Hari</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-val">100+</span>
+                <span class="stat-label" data-i18n="hero.stat3">Cups Siap untuk Wedding Bar</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal">
+            <div class="hero-arch-frame">
+              <div
+                class="smart-media theme-hero hero-photo"
+                data-src="images/hero-main.jpg"
+                data-alt="Sanna Coffee Purbalingga Bar &amp; Interior"
+                data-theme="hero"
+                data-label="Sanna Coffee"
+                data-sub="Purbalingga &amp; Bobotsari"
+              ></div>
+            </div>
+
+            <!-- Floating Signature Card -->
+            <div class="floating-card floating-top">
+              <div class="floating-thumb">
+                <div
+                  class="smart-media theme-biscoff"
+                  data-src="images/menu-lions-tamer.jpg"
+                  data-alt="Lion's Tamer Signature"
+                  data-theme="biscoff"
+                ></div>
+              </div>
+              <div>
+                <span class="mini-tag" data-i18n="hero.floatTopBadge">Signature Favorit</span>
+                <p class="floating-title">Lion's Tamer</p>
+                <p class="floating-desc" data-i18n="hero.floatTopDesc">
+                  Espresso lembut, velvet foam &amp; crumble renyah
+                </p>
+              </div>
+            </div>
+
+            <!-- Floating Wedding Highlight -->
+            <a href="#wedding" class="floating-card floating-bottom">
+              <div class="floating-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12C19 16.5 12 21 12 21Z" />
+                </svg>
+              </div>
+              <div>
+                <p class="floating-title" data-i18n="hero.floatBottomTitle">Sanna Wedding Bar</p>
+                <p class="floating-desc" data-i18n="hero.floatBottomDesc">
+                  Dari Sanna untuk Hari Bahagia
+                </p>
+              </div>
+              <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M7 17L17 7M8 7h9v9" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BRAND MARQUEE ================= -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack"></div>
+      </div>
+
+      <!-- ================= SIGNATURE MENU ================= -->
+      <section class="section" id="menu">
+        <div class="container">
+          <div class="section-header-split reveal">
+            <div class="section-heading">
+              <span class="eyebrow" data-i18n="menu.eyebrow">Menu Pilihan Sanna</span>
+              <h2 class="section-title" data-i18n="menu.title">Racikan Rasa untuk Setiap Suasana</h2>
+              <p class="section-subtitle" data-i18n="menu.subtitle">
+                Dari Lion’s Tamer yang ikonik dan trio Matcha Series yang segar, hingga pastry hangat
+                dan makanan berat pendamping nongkrong.
+              </p>
+            </div>
+
+            <a
+              href="#"
+              id="menuOrderBtn"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+              </svg>
+              <span data-i18n="menu.orderCta">Tanya / Pesan via WhatsApp</span>
+            </a>
+          </div>
+
+          <div class="menu-tabs" id="menuTabs" role="tablist" aria-label="Kategori Menu"></div>
+          <div class="menu-grid" id="menuGrid"></div>
+
+          <p class="section-footnote" data-i18n="menu.note">
+            * Harga &amp; ketersediaan varian dapat berbeda sesuai promo musiman di outlet Purbalingga &amp; Bobotsari.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= SANNA WEDDING PACKAGE ================= -->
+      <section class="section section-wedding" id="wedding">
+        <div class="wedding-slats" aria-hidden="true"></div>
+        <div class="wedding-glow" aria-hidden="true"></div>
+
+        <div class="container wedding-grid">
+          <!-- Left Narrative + Gallery + Inclusions -->
+          <div class="wedding-info reveal">
+            <span class="eyebrow eyebrow-light" data-i18n="wedding.eyebrow">Sanna Wedding Package</span>
+            <h2 class="section-title text-white" data-i18n="wedding.title">
+              Dari Sanna untuk Hari Bahagia.
+            </h2>
+            <p class="section-subtitle text-blue-soft" data-i18n="wedding.subtitle">
+              Hadirkan pengalaman coffee bar profesional langsung di resepsi pernikahan, lamaran,
+              atau acara korporatmu. Lengkap dengan booth biru-putih khas Sanna dan tim barista
+              berseragam.
+            </p>
+
+            <!-- 3-Photo Editorial Gallery -->
+            <div class="wedding-gallery">
+              <div class="wedding-photo-main">
+                <div
+                  class="smart-media theme-wedding"
+                  data-src="images/wedding-booth.jpg"
+                  data-alt="Sanna Wedding Package Coffee Booth"
+                  data-theme="wedding"
+                  data-label="Sanna Wedding Booth"
+                  data-sub="Portable Royal-Blue Bar"
+                ></div>
+              </div>
+              <div class="wedding-photo-stack">
+                <div
+                  class="smart-media theme-wedding"
+                  data-src="images/wedding-baristas.jpg"
+                  data-alt="Tim Barista Sanna Wedding"
+                  data-theme="wedding"
+                  data-label="Barista Team"
+                ></div>
+                <div
+                  class="smart-media theme-hero"
+                  data-src="images/wedding-serve.jpg"
+                  data-alt="Penyajian Kopi untuk Tamu Undangan"
+                  data-theme="hero"
+                  data-label="Fresh Pour"
+                ></div>
+              </div>
+            </div>
+
+            <!-- Inclusions Checklist -->
+            <div class="wedding-includes-box">
+              <h3 class="wedding-includes-title" data-i18n="wedding.includedTitle">
+                Sudah Termasuk dalam Paket
+              </h3>
+              <ul class="wedding-includes-list" id="weddingIncludesList"></ul>
+            </div>
+          </div>
+
+          <!-- Right Interactive Estimator Card -->
+          <div class="estimator-card reveal">
+            <div class="estimator-header">
+              <div>
+                <h3 class="estimator-title" data-i18n="wedding.estimatorTitle">
+                  Simulasi Paket Wedding Bar
+                </h3>
+                <p class="estimator-sub" data-i18n="wedding.estimatorSubtitle">
+                  Atur jumlah cup &amp; pilihan menu untuk langsung terhubung ke tim Wedding Sanna
+                  via WhatsApp.
+                </p>
+              </div>
+              <div class="estimator-badge-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8ZM6 2v3M10 2v3M14 2v3" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Preset Tiers -->
+            <div class="preset-grid" id="weddingPresets"></div>
+
+            <!-- Cup Slider -->
+            <div class="slider-box">
+              <div class="slider-head">
+                <label for="cupsSlider" class="field-label" data-i18n="wedding.cupLabel">
+                  Estimasi Jumlah Cup
+                </label>
+                <span class="cup-pill" id="cupsDisplay">200 Cups</span>
+              </div>
+              <input
+                type="range"
+                id="cupsSlider"
+                class="sanna-slider"
+                min="100"
+                max="500"
+                step="25"
+                value="200"
+              />
+              <div class="slider-ticks">
+                <span>100</span>
+                <span>200</span>
+                <span>350</span>
+                <span>500+</span>
+              </div>
+            </div>
+
+            <!-- Drink Multi-select -->
+            <div class="form-group">
+              <span class="field-label" data-i18n="wedding.menuMixLabel">
+                Pilih Menu untuk Tamu (Min. 2)
+              </span>
+              <div class="drink-pills" id="weddingDrinkPills"></div>
+            </div>
+
+            <!-- Optional Add-ons -->
+            <div class="form-group">
+              <span class="field-label" data-i18n="wedding.addonsLabel">Tambahan Opsional</span>
+              <div class="addon-list" id="weddingAddonsList"></div>
+            </div>
+
+            <!-- Date & Venue -->
+            <div class="input-row">
+              <div class="input-group">
+                <label for="weddingDate" class="input-label" data-i18n="wedding.dateLabel">
+                  Rencana Tanggal Acara
+                </label>
+                <input type="date" id="weddingDate" class="text-input" />
+              </div>
+              <div class="input-group">
+                <label for="weddingVenue" class="input-label" data-i18n="wedding.venueLabel">
+                  Lokasi / Area Acara
+                </label>
+                <input
+                  type="text"
+                  id="weddingVenue"
+                  class="text-input"
+                  placeholder="Contoh: Gedung Purbalingga / Purwokerto"
+                />
+              </div>
+            </div>
+
+            <!-- Live Total & WhatsApp CTA -->
+            <div class="estimate-summary">
+              <div class="estimate-row">
+                <span class="estimate-label" data-i18n="wedding.estimateRangeLabel">
+                  Kisaran Investasi Mulai Dari
+                </span>
+                <span class="estimate-total" id="weddingEstimateTotal">Rp 3.550.000</span>
+              </div>
+              <a
+                href="#"
+                id="weddingWhatsappBtn"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-lg btn-block"
+              >
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+                </svg>
+                <span data-i18n="wedding.submitCta">Kirim Simulasi ke WhatsApp Sanna</span>
+              </a>
+              <p class="estimate-disclaimer" data-i18n="wedding.disclaimer">
+                Estimasi awal bersifat indikatif — tim Sanna akan kirimkan penawaran resmi &amp; jadwal tasting gratis.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= COMMUNITY HUB ================= -->
+      <section class="section section-tint" id="community">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow" data-i18n="community.eyebrow">Sanna Community Hub</span>
+            <h2 class="section-title" data-i18n="community.title">Lebih dari Sekadar Kedai Kopi.</h2>
+            <p class="section-subtitle" data-i18n="community.subtitle">
+              Sanna adalah titik temu komunitas aktif Purbalingga. Mulai dari lari pagi 5K bareng
+              hingga gowes santai yang ditutup dengan segelas kopi dingin.
+            </p>
+          </div>
+
+          <div class="community-grid" id="communityGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================= THE SANNA SPACE ================= -->
+      <section class="section" id="space">
+        <div class="container">
+          <div class="space-header-grid reveal">
+            <div class="section-heading">
+              <span class="eyebrow" data-i18n="space.eyebrow">Ruang &amp; Suasana</span>
+              <h2 class="section-title" data-i18n="space.title">
+                Nyaman untuk WFC Pagi, Seru untuk Nongkrong Malam.
+              </h2>
+              <p class="section-subtitle" data-i18n="space.subtitle">
+                Desain minimalis putih-biru yang bersih, pencahayaan hangat, area indoor ber-AC
+                dengan banyak colokan, sudut cermin ikonik, hingga halaman outdoor yang sejuk.
+              </p>
+            </div>
+
+            <div class="rhythm-grid">
+              <div class="rhythm-card rhythm-day">
+                <div class="rhythm-top">
+                  <span class="rhythm-icon">☀</span>
+                  <span class="rhythm-time">08.00 – 17.00 WIB</span>
+                </div>
+                <h3 data-i18n="space.morningTitle">Mode Produktif &amp; WFC</h3>
+                <p data-i18n="space.morningDesc">
+                  Wi-Fi cepat, meja lapang, colokan di tiap sudut, dan kopi susu segar untuk temani
+                  deadline-mu.
+                </p>
+              </div>
+
+              <div class="rhythm-card rhythm-night">
+                <div class="rhythm-top">
+                  <span class="rhythm-icon">☾</span>
+                  <span class="rhythm-time">17.00 – 00.00 WIB</span>
+                </div>
+                <h3 data-i18n="space.nightTitle">Nongkrong &amp; Cerita Malam</h3>
+                <p data-i18n="space.nightDesc">
+                  Suasana outdoor santai bersama teman, komunitas, dan dessert manis hingga tengah
+                  malam.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-bento reveal">
+            <div class="bento-wide">
+              <div
+                class="smart-media theme-space"
+                data-src="images/space-bar.jpg"
+                data-alt="Sanna Coffee Blue Slatted Bar Counter"
+                data-theme="space"
+                data-label="Signature Blue Bar"
+                data-sub="Clean Minimalist Coffee Counter"
+              ></div>
+            </div>
+
+            <div class="bento-tall">
+              <div
+                class="smart-media theme-space"
+                data-src="images/space-mirror.jpg"
+                data-alt="Sanna Coffee Curved Mirror Corner"
+                data-theme="space"
+                data-label="Mirror Spot"
+                data-sub="Iconic Curved Wall"
+              ></div>
+            </div>
+
+            <div class="bento-stack">
+              <div class="bento-small-photo">
+                <div
+                  class="smart-media theme-coffee"
+                  data-src="images/space-outdoor.jpg"
+                  data-alt="Sanna Coffee Outdoor Courtyard"
+                  data-theme="coffee"
+                  data-label="Outdoor Courtyard"
+                  data-sub="Breezy Evening Seating"
+                ></div>
+              </div>
+              <div class="bento-accent-card">
+                <span class="mono-kicker">WFC &amp; STUDY READY</span>
+                <p data-i18n="space.wifiCard">
+                  Free High-Speed Wi-Fi &amp; Colokan di Setiap Sudut
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 2 OUTLETS FINDER ================= -->
+      <section class="section section-tint" id="outlets">
+        <div class="container">
+          <div class="section-header-split reveal">
+            <div class="section-heading">
+              <span class="eyebrow" data-i18n="outlets.eyebrow">Lokasi &amp; Jam Operasional</span>
+              <h2 class="section-title" data-i18n="outlets.title">
+                Temukan Sanna Terdekat di Purbalingga.
+              </h2>
+              <p class="section-subtitle" data-i18n="outlets.subtitle">
+                Hadir di dua titik strategis — Purbalingga Kota dan Bobotsari — buka setiap hari
+                mulai pukul 08.00 hingga 00.00 WIB.
+              </p>
+            </div>
+
+            <div class="outlet-switcher" id="outletSwitcher" role="tablist" aria-label="Pilih Cabang"></div>
+          </div>
+
+          <div class="outlet-card reveal" id="outletDetailCard"></div>
+        </div>
+      </section>
+
+      <!-- ================= INSTAGRAM PREVIEW ================= -->
+      <section class="section" id="instagram">
+        <div class="container">
+          <div class="section-header-split reveal">
+            <div class="section-heading">
+              <span class="eyebrow" data-i18n="instagram.eyebrow">Momen Terbaru</span>
+              <h2 class="section-title" data-i18n="instagram.title">
+                Ikuti Keseharian Kami di @sanna_coffee
+              </h2>
+              <p class="section-subtitle" data-i18n="instagram.subtitle">
+                Menu musiman, jadwal Sanna Run &amp; Sanna Ride berikutnya, hingga dokumentasi Sanna
+                Wedding Package terbaru.
+              </p>
+            </div>
+
+            <a
+              href="https://www.instagram.com/sanna_coffee/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              <span data-i18n="instagram.followCta">Buka Instagram @sanna_coffee</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M7 17L17 7M8 7h9v9" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="ig-grid reveal" id="igGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+      <div class="footer-slats" aria-hidden="true"></div>
+      <div class="container footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="brand-logo brand-logo-white">
+              <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="58" height="58" rx="16" fill="#FFFFFF" />
+                <path
+                  d="M44.5 18.5C40.2 15.2 31.8 14.4 24.4 17.6C18.5 20.1 16.4 25.1 19.8 29.2C22.4 32.3 27.6 32.7 33.1 33.4C37.6 34.0 39.2 35.6 37.9 38.2C36.4 41.3 30.8 43.0 23.6 41.4L19.0 46.8C27.2 50.4 38.6 49.4 44.3 43.2C48.8 38.3 48.2 31.4 42.1 28.4C38.4 26.6 32.4 26.2 28.5 25.3C25.5 24.6 25.4 22.8 27.9 21.6C31.5 19.9 36.7 20.5 40.2 22.8L44.5 18.5Z"
+                  fill="#1657D0"
+                />
+              </svg>
+              <span class="brand-text">
+                <span class="brand-name">sanna<span class="brand-dot">.</span></span>
+                <span class="brand-sub">Coffee Purbalingga</span>
+              </span>
+            </div>
+            <p class="footer-tagline" data-i18n="footer.tagline">
+              Ruang kopi modern, komunitas aktif, dan layanan wedding coffee bar kebanggaan
+              Purbalingga.
+            </p>
+            <div class="status-badge status-inverted" data-status-badge>
+              <span class="status-dot"><span></span></span>
+              <span class="status-label">Buka • s/d 00.00 WIB</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="footer-heading" data-i18n="footer.quickLinks">Navigasi</h3>
+            <ul class="footer-links">
+              <li><a href="#menu" data-i18n="nav.menu">Menu</a></li>
+              <li><a href="#wedding" data-i18n="nav.wedding">Wedding Bar</a></li>
+              <li><a href="#community" data-i18n="nav.community">Komunitas</a></li>
+              <li><a href="#space" data-i18n="nav.space">Ruang</a></li>
+              <li><a href="#outlets" data-i18n="nav.outlets">Lokasi</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading" data-i18n="footer.outletsTitle">Outlet Kami</h3>
+            <div class="footer-outlets">
+              <div>
+                <strong>Purbalingga (PBG)</strong>
+                <p>Jl. Letkol Isdiman No. 82, Bancar, Purbalingga</p>
+                <span>08.00 – 00.00 WIB</span>
+              </div>
+              <div>
+                <strong>Bobotsari (BBS)</strong>
+                <p>Kec. Bobotsari, Purbalingga, Jawa Tengah</p>
+                <span>08.00 – 00.00 WIB</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="footer-heading" data-i18n="footer.connectTitle">Terhubung</h3>
+            <div class="footer-connect">
+              <a
+                href="#"
+                id="footerWaBtn"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-btn-white"
+              >
+                <span>WhatsApp Sanna</span>
+                <span>↗</span>
+              </a>
+              <a
+                href="https://www.instagram.com/sanna_coffee/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-btn-glass"
+              >
+                <span>Instagram @sanna_coffee</span>
+                <span>↗</span>
+              </a>
+              <a
+                href="https://www.threads.net/@sanna_coffee"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-btn-glass"
+              >
+                <span>Threads @sanna_coffee</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            © <span id="copyrightYear">2026</span> Sanna Coffee Purbalingga.
+            <span data-i18n="footer.rights">Seluruh hak cipta dilindungi.</span>
+          </p>
+          <p class="footer-region">PURBALINGGA • BOBOTSARI • JAWA TENGAH</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
