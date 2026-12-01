@@ -1300,7 +1300,13 @@ function initLanguageButtons() {
 function initMobileDrawer() {
   const btn = document.getElementById("mobileMenuBtn");
   const drawer = document.getElementById("mobileDrawer");
+  const header = document.querySelector(".site-header");
   if (!btn || !drawer) return;
+
+  function closeDrawer() {
+    btn.setAttribute("aria-expanded", "false");
+    drawer.hidden = true;
+  }
 
   btn.addEventListener("click", () => {
     const expanded = btn.getAttribute("aria-expanded") === "true";
@@ -1309,10 +1315,25 @@ function initMobileDrawer() {
   });
 
   drawer.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      btn.setAttribute("aria-expanded", "false");
-      drawer.hidden = true;
-    });
+    link.addEventListener("click", closeDrawer);
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!drawer.hidden && header && !header.contains(e.target)) {
+      closeDrawer();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !drawer.hidden) {
+      closeDrawer();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 1024 && !drawer.hidden) {
+      closeDrawer();
+    }
   });
 }
 
