@@ -558,7 +558,20 @@ const THEME_ICONS = {
   outlet: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
 };
 
-function createSmartMediaHTML({ src, alt, theme = "coffee", label = "", sub = "" }) {
+function syncLoadedSmartImages(root = document) {
+  root.querySelectorAll(".smart-media img").forEach((img) => {
+    if (img.complete) {
+      if (img.naturalWidth > 0) {
+        img.classList.add("is-loaded");
+        if (img.parentElement) img.parentElement.classList.add("has-photo");
+      } else {
+        img.remove();
+      }
+    }
+  });
+}
+
+function createSmartMediaHTML({ src, alt, theme = "coffee", label = "", sub = "", eager = false }) {
   const isDark = ["hero", "wedding", "run", "ride"].includes(theme);
   const iconSvg = THEME_ICONS[theme] || THEME_ICONS.coffee;
   return `
@@ -573,7 +586,7 @@ function createSmartMediaHTML({ src, alt, theme = "coffee", label = "", sub = ""
       <img
         src="${src}"
         alt="${alt}"
-        loading="lazy"
+        ${eager ? 'decoding="async"' : 'loading="lazy" decoding="async"'}
         onload="this.classList.add('is-loaded'); this.parentElement.classList.add('has-photo')"
         onerror="this.remove()"
       />
@@ -604,12 +617,13 @@ function hydrateStaticSmartMedia() {
       <img
         src="${src}"
         alt="${alt}"
-        loading="lazy"
+        decoding="async"
         onload="this.classList.add('is-loaded'); this.parentElement.classList.add('has-photo')"
         onerror="this.remove()"
       />
     `;
   });
+  syncLoadedSmartImages();
 }
 
 /* ================= LIVE WIB OPEN STATUS ================= */
@@ -720,6 +734,7 @@ function renderMenuGrid() {
               theme: item.theme,
               label: item.name,
               sub: item.price,
+              eager: true,
             })}
             ${badgeText ? `<span class="menu-badge ${badgeClass}">${badgeText}</span>` : ""}
           </div>
@@ -735,6 +750,8 @@ function renderMenuGrid() {
       `;
     })
     .join("");
+
+  syncLoadedSmartImages(gridEl);
 
   const orderBtn = document.getElementById("menuOrderBtn");
   if (orderBtn) {
@@ -1040,6 +1057,7 @@ function renderCommunity() {
             theme: ev.theme,
             label: ev.title,
             sub: `${ev.series} • ${ev.metric}`,
+            eager: true,
           })}
           <div class="community-badges">
             <span class="badge-series">${ev.series}</span>
@@ -1071,6 +1089,8 @@ function renderCommunity() {
       </article>
     `;
   }).join("");
+
+  syncLoadedSmartImages(grid);
 }
 
 /* ================= OUTLETS SECTION ================= */
@@ -1181,6 +1201,7 @@ function renderOutlets() {
         theme: "outlet",
         label: t(active.name),
         sub: `${active.code} • ${active.hours}`,
+        eager: true,
       })}
       <iframe
         title="Peta ${t(active.name)}"
@@ -1191,6 +1212,8 @@ function renderOutlets() {
       ></iframe>
     </div>
   `;
+
+  syncLoadedSmartImages(detail);
 }
 
 /* ================= INSTAGRAM GRID ================= */
@@ -1212,6 +1235,7 @@ function renderInstagramGrid() {
           theme: tile.theme,
           label: tile.label,
           sub: tile.sub,
+          eager: true,
         })}
         <div class="ig-overlay">
           <span class="ig-pill">@sanna_coffee</span>
@@ -1219,6 +1243,8 @@ function renderInstagramGrid() {
       </a>
     `
   ).join("");
+
+  syncLoadedSmartImages(igGrid);
 }
 
 /* ================= LANGUAGE SWITCHER ================= */
@@ -1338,6 +1364,27 @@ async function loadDatabaseContent() {
     }
 
     if (Array.isArray(menuRes.data) && menuRes.data.length > 0) {
+      const fallbackBySlug = {
+        "lions-tamer": "images/menu-lions-tamer.jpg",
+        "kopi-susu-sanna": "images/menu-kopi-susu.jpg",
+        "butterscotch-sea-salt": "images/menu-butterscotch.jpg",
+        "pure-matcha-latte": "images/menu-matcha-classic.jpg",
+        "strawberry-matcha": "images/menu-matcha-strawberry.jpg",
+        "berry-taro-matcha": "images/menu-matcha-blueberry.jpg",
+        "manual-brew": "images/menu-manual-brew.jpg",
+        "choco-velvet": "images/menu-chocolate.jpg",
+        "biscoff-bomb": "images/menu-biscoff-bomb.jpg",
+        "burnt-cheesecake": "images/menu-cheesecake.jpg",
+        "butter-croissant": "images/menu-croissant.jpg",
+        "nasi-goreng-sanna": "images/menu-nasi-goreng.jpg",
+      };
+      const fallbackByCategory = {
+        signature: "images/menu-kopi-susu.jpg",
+        matcha: "images/menu-matcha-classic.jpg",
+        manual: "images/menu-manual-brew.jpg",
+        food: "images/menu-croissant.jpg",
+      };
+
       MENU_ITEMS = menuRes.data.map((row) => ({
         id: row.slug || row.id,
         name: row.name,
@@ -1349,7 +1396,11 @@ async function loadDatabaseContent() {
             : null,
         featured: Boolean(row.featured),
         available: row.available !== false,
-        image: row.image_url || "",
+        image:
+          row.image_url ||
+          fallbackBySlug[row.slug] ||
+          fallbackByCategory[row.category] ||
+          "images/menu-kopi-susu.jpg",
         theme: row.theme || "coffee",
         notes: { id: row.notes_id || "", en: row.notes_en || row.notes_id || "" },
         desc: { id: row.desc_id || "", en: row.desc_en || row.desc_id || "" },
@@ -1371,7 +1422,11 @@ async function loadDatabaseContent() {
           category: { id: row.category_id || "Komunitas", en: row.category_en || row.category_id || "Community" },
           metric: row.metric || "",
           htm: row.htm || "Open Community",
-          image: row.image_url || "",
+          image:
+            row.image_url ||
+            (row.theme === "ride" || (row.slug && row.slug.includes("ride"))
+              ? "images/community-sanna-ride.jpg"
+              : "images/community-sanna-run.jpg"),
           theme: row.theme || "run",
           desc: { id: row.desc_id || "", en: row.desc_en || row.desc_id || "" },
           highlights,
@@ -1394,7 +1449,9 @@ async function loadDatabaseContent() {
           hours: row.hours || "08.00 – 00.00 WIB",
           mapsUrl: row.maps_url || "#",
           embedQuery: row.embed_query || encodeURIComponent(row.address),
-          image: row.image_url || "",
+          image:
+            row.image_url ||
+            (row.id === "bbs" ? "images/outlet-bbs.jpg" : "images/outlet-pbg.jpg"),
           facilities: facId.map((f, idx) => ({ id: f, en: facEn[idx] || f })),
         };
       });
